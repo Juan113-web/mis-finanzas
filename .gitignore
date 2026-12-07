@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/
+dist/
+*.log
+*.db
+subir-a-github.bat

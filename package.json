@@ -1,0 +1,19 @@
+{
+  "name": "finanzas-personales",
+  "version": "1.0.0",
+  "description": "App de gestión de finanzas personales - Proyecto de semestre Estándares y Métricas + Ingeniería Web (UMB)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "chart.js": "^4.4.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "mysql2": "^3.11.5",
+    "sql.js": "^1.16.0"
+  }
+}
