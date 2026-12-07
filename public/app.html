@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Finanzas</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="vendor/chart.umd.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">$</span> Mis Finanzas</div>
+    <nav class="nav">
+      <button class="nav-btn active" data-view="panel">Panel</button>
+      <button class="nav-btn" data-view="movimientos">Movimientos</button>
+      <button class="nav-btn" data-view="presupuestos">Presupuestos</button>
+    </nav>
+    <div class="user">
+      <span id="usuario-nombre"></span>
+      <button id="btn-salir" class="btn btn-ghost">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <label>Mes <input type="month" id="filtro-mes"></label>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <!-- PANEL -->
+    <section id="view-panel" class="view">
+      <div class="kpis">
+        <div class="kpi"><span>Ingresos del mes</span><strong id="kpi-ingresos" class="txt-ingreso">$0</strong></div>
+        <div class="kpi"><span>Gastos del mes</span><strong id="kpi-gastos" class="txt-gasto">$0</strong></div>
+        <div class="kpi"><span>Balance del mes</span><strong id="kpi-balance">$0</strong></div>
+        <div class="kpi"><span>Saldo total</span><strong id="kpi-saldo">$0</strong></div>
+      </div>
+      <div id="alertas"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Gastos por categoría</h3>
+          <div class="chart-box"><canvas id="chart-categorias"></canvas></div>
+          <p id="sin-gastos" class="muted hidden">No hay gastos registrados este mes.</p>
+        </div>
+        <div class="card">
+          <h3>Ingresos vs. gastos (últimos meses)</h3>
+          <div class="chart-box"><canvas id="chart-meses"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVIMIENTOS -->
+    <section id="view-movimientos" class="view hidden">
+      <div class="grid-side">
+        <div class="card">
+          <h3 id="titulo-form-mov">Nuevo movimiento</h3>
+          <form id="form-mov" class="form">
+            <input type="hidden" name="id">
+            <div class="segmented">
+              <label><input type="radio" name="tipo" value="gasto" checked> Gasto</label>
+              <label><input type="radio" name="tipo" value="ingreso"> Ingreso</label>
+            </div>
+            <label>Monto (COP)
+              <input type="number" name="monto" min="1" step="0.01" required placeholder="Ej: 25000">
+            </label>
+            <label>Categoría
+              <select name="categoria_id" required></select>
+            </label>
+            <label>Fecha
+              <input type="date" name="fecha" required>
+            </label>
+            <label>Descripción (opcional)
+              <input type="text" name="descripcion" maxlength="255" placeholder="Ej: Almuerzo">
+            </label>
+            <div class="row">
+              <button class="btn btn-primary" type="submit">Guardar</button>
+              <button class="btn btn-ghost hidden" type="button" id="btn-cancelar">Cancelar</button>
+            </div>
+          </form>
+          <details class="mini">
+            <summary>+ Crear categoría propia</summary>
+            <form id="form-cat" class="form">
+              <input type="text" name="nombre" required minlength="2" maxlength="60" placeholder="Nombre">
+              <select name="tipo"><option value="gasto">Gasto</option><option value="ingreso">Ingreso</option></select>
+              <button class="btn btn-ghost" type="submit">Agregar</button>
+            </form>
+          </details>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>Movimientos del mes</h3>
+            <div class="row">
+              <select id="filtro-tipo">
+                <option value="">Todos</option>
+                <option value="ingreso">Ingresos</option>
+                <option value="gasto">Gastos</option>
+              </select>
+              <a href="/api/exportar" class="btn btn-ghost">Exportar CSV</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th class="num">Monto</th><th></th></tr></thead>
+              <tbody id="tabla-mov"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESUPUESTOS -->
+    <section id="view-presupuestos" class="view hidden">
+      <div class="grid-side">
+        <div class="card">
+          <h3>Definir presupuesto</h3>
+          <form id="form-pre" class="form">
+            <label>Categoría de gasto
+              <select name="categoria_id" required></select>
+            </label>
+            <label>Monto máximo del mes (COP)
+              <input type="number" name="monto" min="1" step="0.01" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Guardar presupuesto</button>
+            <small class="muted">Se aplica al mes seleccionado arriba. Si ya existe, se actualiza.</small>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Presupuestos del mes</h3>
+          <div id="lista-pre"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

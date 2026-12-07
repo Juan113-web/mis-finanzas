@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Finanzas - Ingresar</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <div class="brand"><span class="logo">$</span> Mis Finanzas</div>
+    <p class="muted">Controla tus ingresos, gastos y presupuestos.</p>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-form="form-login" role="tab">Iniciar sesión</button>
+      <button class="tab" data-form="form-registro" role="tab">Crear cuenta</button>
+    </div>
+
+    <form id="form-login" class="form">
+      <label>Correo electrónico
+        <input type="email" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button class="btn btn-primary" type="submit">Ingresar</button>
+    </form>
+
+    <form id="form-registro" class="form hidden">
+      <label>Nombre
+        <input type="text" name="nombre" required minlength="2" autocomplete="name">
+      </label>
+      <label>Correo electrónico
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>Contraseña
+        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+        <small class="muted">Mínimo 8 caracteres, con letras y números.</small>
+      </label>
+      <button class="btn btn-primary" type="submit">Crear cuenta</button>
+    </form>
+
+    <p class="muted">Demo: <b>demo@finanzas.com</b> / <b>clave1234</b> (o crea una cuenta). Datos guardados solo en tu navegador. <a href="https://juan113-web.github.io/">← Portafolio</a></p>
+    <div id="mensaje" class="alert hidden" role="alert"></div>
+  </main>
+  <script src="js/mock-api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
